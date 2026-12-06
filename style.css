@@ -475,3 +475,10 @@ textarea:focus{border-color:var(--green);outline:0;box-shadow:0 0 0 3px var(--gr
 .mbempty{text-align:center;padding:50px 20px}
 @media(max-width:900px){.mbc{grid-template-columns:1fr}.mba{flex-direction:row;flex-wrap:wrap}}
 #atrack:hover{animation-play-state:paused}
+@media(max-width:900px){
+  .nav .wrap{height:auto;flex-wrap:wrap;gap:8px 12px;padding:8px 14px}
+  .nav nav{display:flex;order:3;width:100%;margin-left:0;overflow-x:auto;gap:4px;padding-bottom:4px}
+  .nav nav a{white-space:nowrap;padding:8px 12px;font-size:14px}
+  .nav .logo img{height:44px}
+  .nav .login{margin-left:auto}
+}
