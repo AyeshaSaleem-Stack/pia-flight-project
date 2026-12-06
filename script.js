@@ -45,10 +45,15 @@ $$('.pn[data-p=checkin]')[0].onsubmit=e=>{e.preventDefault();const f=e.target,b=
 $$('.pn[data-p=booking]')[0].onsubmit=e=>{e.preventDefault();const f=e.target,b=findBk($('#mb1').value,$('#mb2').value);if(!b){msg(f,'No booking found. Check the reference and last name (try PK8F2A9 / Khan).');return}msg(f,'');addMy(b);go('mybookings')};
 $$('.pn[data-p=status]')[0].onsubmit=e=>{e.preventDefault();const f=e.target,id=$('#fs1').value.trim().toUpperCase().replace(/^PK(?!-)/,'PK-'),x=FL.find(y=>y.id===id);msg(f,x?`${x.id}: ${x.f} to ${x.t}, departs ${x.d}, gate ${x.gate}, status ${x.st}.`:'Flight not found. Try PK-301 or PK-785.')};
 $$('.pn[data-p=sched]')[0].onsubmit=e=>{e.preventDefault();S.from=$('#sf1').value;S.to=$('#sf2').value;go('results')};
-const AN=['Share the freedom with your loved ones. Fly with PIA gift cards, <a href="#home">please click here</a>.','New direct flights between Karachi, Lahore and Dubai. <a href="#results">View schedule</a>.','Web check-in opens 24 hours before departure. <a href="#home">Check in now</a>.','Business class fares from Karachi to London now on offer. <a href="#results">Book today</a>.','Flight PK-371 is delayed. <a href="#home">Check flight status</a>.'];
-$('#atrack').innerHTML=[0,1].map(()=>AN.map(t=>`<span class="ai">${t}</span>`).join('')).join('');
+const AN=['Share the freedom with your loved ones. Fly with PIA gift cards, <a href="#deals">please click here</a>.','New direct flights between Karachi, Lahore and Dubai. <a href="#results" data-f="KHI" data-t="DXB">View schedule</a>.','Web check-in opens 24 hours before departure. <a href="#home" data-tab="checkin">Check in now</a>.','Business class fares from Lahore to London now on offer. <a href="#results" data-f="LHE" data-t="LHR" data-cls="Business">Book today</a>.','Flight PK-371 is delayed. <a href="#home" data-tab="status" data-fn="PK-371">Check flight status</a>.'];$('#atrack').innerHTML=[0,1].map(()=>AN.map(t=>`<span class="ai">${t}</span>`).join('')).join('');
 $('#apause').onclick=e=>{const t=$('#atrack').classList.toggle('paused');e.currentTarget.innerHTML=t?'&#9654;':'&#10074;&#10074;';e.currentTarget.setAttribute('aria-label',t?'Play announcements':'Pause announcements')};
 $('#annx').onclick=()=>$('#ann').remove();
+$('#atrack').addEventListener('click',e=>{
+  const a=e.target.closest('a');if(!a)return;const d=a.dataset;
+  if(d.tab){e.preventDefault();location.hash='home';$(`.tabs button[data-p="${d.tab}"]`).click();if(d.fn)$('#fs1').value=d.fn;jump('.search2')}
+  else if(d.f){e.preventDefault();S.from=d.f;S.to=d.t;S.cls=d.cls||'Economy';go('results');results();window.scrollTo(0,0)}
+  else if(d.soon){e.preventDefault();toast(d.soon+' page is coming soon')}
+});
 {const n=$$('#strk .slide').length;let si=0,st;const dots=$('#dots');
 dots.innerHTML=Array.from({length:n},(_,i)=>`<button type="button" aria-label="Go to banner ${i+1}"></button>`).join('');
 const gos=i=>{si=(i+n)%n;$('#strk').style.transform=`translateX(-${si*100}%)`;[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===si))};

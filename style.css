@@ -474,3 +474,4 @@ textarea:focus{border-color:var(--green);outline:0;box-shadow:0 0 0 3px var(--gr
 .mba{display:flex;flex-direction:column;gap:8px;align-items:stretch;text-align:center}
 .mbempty{text-align:center;padding:50px 20px}
 @media(max-width:900px){.mbc{grid-template-columns:1fr}.mba{flex-direction:row;flex-wrap:wrap}}
+#atrack:hover{animation-play-state:paused}
