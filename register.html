@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Register</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#00573F;--green-d:#00382A;--green-l:#E6F1EC;--gold:#C9A24B;--gold-l:#F6EEDB;--ink:#0F1B2D;--muted:#64748B;--line:#E2E8F0;--bad:#DC2626;--ok:#16A34A;--display:'Sora',system-ui,sans-serif;--body:'Manrope',system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{font-family:var(--body);color:var(--ink);background:#fff;font-size:15px;line-height:1.5}
+h1{font-family:var(--display);letter-spacing:-.01em;text-wrap:balance}
+a{color:var(--green);font-weight:700;text-decoration:none}a:hover{text-decoration:underline}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.split{display:grid;grid-template-columns:1.05fr 1fr;min-height:100vh}
+.art{position:relative;overflow:hidden;background:linear-gradient(160deg,#03281c 0%,#00573F 55%,#0b3b52 100%);color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:space-between}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.art>*{position:relative;z-index:2}
+.art .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.art:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(160deg,rgba(3,40,28,.8),rgba(0,87,63,.55) 55%,rgba(11,59,82,.75));pointer-events:none}
+.art:not(.has-img):before{display:none}
+.eyebrow{color:var(--gold);font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.art h2{font-family:var(--display);font-size:clamp(28px,3.4vw,42px);line-height:1.1;margin:10px 0 12px;max-width:440px}
+.art p{color:#c6ddd2;max-width:400px}
+.pts{display:grid;gap:10px;margin-top:22px}
+.pts div{display:flex;gap:10px;align-items:center;font-weight:600;font-size:14px}
+.pts i{width:22px;height:22px;border-radius:50%;background:var(--gold);color:var(--green-d);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;flex:none}
+.side{display:flex;align-items:center;justify-content:center;padding:36px 24px}
+.box{width:100%;max-width:420px}
+.logo{height:52px;width:auto;display:block;margin-bottom:26px}
+.box h1{font-size:28px;margin-bottom:6px}
+.sub{color:var(--muted);margin-bottom:24px}
+.fld{margin-bottom:16px}
+label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:5px;letter-spacing:.03em;text-transform:uppercase}
+input,select{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;min-width:0}
+input:focus,select:focus{border-color:var(--green);outline:0;box-shadow:0 0 0 3px var(--green-l)}
+.pw{position:relative}.pw input{padding-right:64px}
+.pw button{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--green);font-weight:700;font-size:13px;cursor:pointer;padding:6px}
+.err{color:var(--bad);font-size:12px;margin-top:4px;display:none}
+.bad input,.bad select{border-color:var(--bad)}.bad .err{display:block}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opts{display:flex;justify-content:space-between;align-items:center;margin:4px 0 20px;font-size:14px;gap:10px;flex-wrap:wrap}
+.chk{display:flex;gap:8px;align-items:center;text-transform:none;font-size:14px;color:var(--ink);font-weight:500;letter-spacing:0;margin:0}
+.chk input{width:18px;height:18px;padding:0;accent-color:var(--green)}
+.btn{width:100%;border:0;cursor:pointer;background:var(--green);color:#fff;font-weight:700;padding:14px;border-radius:12px;transition:.15s}
+.btn:hover{background:var(--green-d)}
+.alt{text-align:center;margin-top:20px;color:var(--muted)}
+.ok{display:none;margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--green-l);color:var(--green-d);font-weight:600;border:1px solid #bcd9cb}
+.strength{height:6px;border-radius:6px;background:var(--line);margin-top:8px;overflow:hidden}.strength i{display:block;height:100%;width:0;border-radius:6px;transition:.2s}
+.hint{font-size:12px;color:var(--muted);margin-top:4px}
+.back{display:inline-block;margin-bottom:18px;font-size:14px}
+@media(max-width:900px){.split{grid-template-columns:1fr}.art{display:none}}
+</style></head><body>
+<div class="split">
+<aside class="art has-img" id="art"><img class="bg" src="images/register.png" alt="" onerror="const e=['png','jpg','jpeg','webp'];let i=+(this.dataset.i||0)+1;if(i<e.length){this.dataset.i=i;this.src=this.src.slice(0,this.src.lastIndexOf('.')+1)+e[i]}else{this.remove();document.getElementById('art').classList.remove('has-img')}">
+<div><div class="eyebrow">Award +Plus</div><h2>Join Award +Plus and fly with more rewards.</h2><p>Create a free account to save your details and book your next flight in under two minutes.</p>
+<div class="pts"><div><i>&#10003;</i>Faster booking with saved passengers</div><div><i>&#10003;</i>Earn and track miles on every flight</div><div><i>&#10003;</i>Manage trips, check-in and e-tickets</div></div></div>
+<small style="color:#9fbfb1">Academic Project, not an official PIA website</small>
+</aside>
+<main class="side"><div class="box">
+<a href="index.html" class="back">&larr; Back to home</a>
+<img class="logo" src="images/logo.png" alt="Pakistan International Airlines">
+<h1>Create account</h1><p class="sub">It takes less than a minute.</p>
+<form id="f" novalidate>
+<div class="row2"><div class="fld"><label for="fn">First name</label><input id="fn" autocomplete="given-name"><div class="err">Enter your first name.</div></div>
+<div class="fld"><label for="ln">Last name</label><input id="ln" autocomplete="family-name"><div class="err">Enter your last name.</div></div></div>
+<div class="fld"><label for="em">Email</label><input id="em" type="email" autocomplete="email" placeholder="name@email.com"><div class="err">Enter a valid email address.</div></div>
+<div class="row2"><div class="fld"><label for="ph">Phone</label><input id="ph" autocomplete="tel" placeholder="0300 1234567"><div class="err">Enter a phone number.</div></div>
+<div class="fld"><label for="cn">CNIC / Passport</label><input id="cn" placeholder="35202-1234567-1"><div class="err">Enter a CNIC or passport number.</div></div></div>
+<div class="row2"><div class="fld"><label for="db">Date of birth</label><input id="db" type="date"><div class="err">Select your date of birth.</div></div>
+<div class="fld"><label for="gn">Gender</label><select id="gn"><option>Female</option><option>Male</option></select></div></div>
+<div class="fld"><label for="pw">Password</label><div class="pw"><input id="pw" type="password" autocomplete="new-password" placeholder="At least 8 characters"><button type="button" aria-label="Show password">Show</button></div><div class="strength"><i id="sb"></i></div><div class="hint" id="sh">Use 8+ characters with a number.</div><div class="err">Password must be 8+ characters.</div></div>
+<div class="fld"><label for="pc">Confirm password</label><div class="pw"><input id="pc" type="password" autocomplete="new-password"><button type="button" aria-label="Show password">Show</button></div><div class="err">Passwords do not match.</div></div>
+<div class="fld"><label class="chk"><input type="checkbox" id="tc">I agree to the Terms of Use and Privacy Policy</label><div class="err" id="tce">Please accept the terms to continue.</div></div>
+<button class="btn" type="submit">Create account</button>
+<div class="ok" id="ok" role="status"></div>
+</form>
+<p class="alt">Already a member? <a href="login.html">Login</a></p></div></main></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$$('.pw button').forEach(b=>b.onclick=()=>{const i=b.previousElementSibling,show=i.type==='password';i.type=show?'text':'password';b.textContent=show?'Hide':'Show'});
+function check(id,fn){const el=$('#'+id),g=el.closest('.fld'),good=fn(el.value);g.classList.toggle('bad',!good);return good}
+$('#pw').oninput=e=>{const v=e.target.value;let n=0;if(v.length>=8)n++;if(/\d/.test(v))n++;if(/[A-Z]/.test(v))n++;if(/[^A-Za-z0-9]/.test(v))n++;
+const c=['#DC2626','#D97706','#C9A24B','#16A34A'],t=['Weak','Fair','Good','Strong'];const i=Math.max(0,n-1);$('#sb').style.width=v?(n*25)+'%':'0';$('#sb').style.background=c[i];$('#sh').textContent=v?'Password strength: '+t[i]:'Use 8+ characters with a number.'};
+$('#f').onsubmit=e=>{e.preventDefault();const r=[check('fn',v=>v.trim().length>1),check('ln',v=>v.trim().length>1),check('em',v=>/^\S+@\S+\.\S+$/.test(v)),check('ph',v=>v.trim().length>6),check('cn',v=>v.trim().length>5),check('db',v=>!!v),check('pw',v=>v.length>=8),check('pc',v=>v===$('#pw').value&&v.length>0)];
+const t=$('#tc').checked;$('#tce').style.display=t?'none':'block';const o=$('#ok');
+if(r.every(Boolean)&&t){o.style.display='block';o.textContent='Account created (demo). Taking you to login...';setTimeout(()=>location.href='login.html',1500)}else o.style.display='none'};
+</script></body></html>

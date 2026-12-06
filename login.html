@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#00573F;--green-d:#00382A;--green-l:#E6F1EC;--gold:#C9A24B;--gold-l:#F6EEDB;--ink:#0F1B2D;--muted:#64748B;--line:#E2E8F0;--bad:#DC2626;--ok:#16A34A;--display:'Sora',system-ui,sans-serif;--body:'Manrope',system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{font-family:var(--body);color:var(--ink);background:#fff;font-size:15px;line-height:1.5}
+h1{font-family:var(--display);letter-spacing:-.01em;text-wrap:balance}
+a{color:var(--green);font-weight:700;text-decoration:none}a:hover{text-decoration:underline}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.split{display:grid;grid-template-columns:1.05fr 1fr;min-height:100vh}
+.art{position:relative;overflow:hidden;background:linear-gradient(160deg,#03281c 0%,#00573F 55%,#0b3b52 100%);color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:space-between}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.art>*{position:relative;z-index:2}
+.art .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.art:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(160deg,rgba(3,40,28,.8),rgba(0,87,63,.55) 55%,rgba(11,59,82,.75));pointer-events:none}
+.art:not(.has-img):before{display:none}
+.eyebrow{color:var(--gold);font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.art h2{font-family:var(--display);font-size:clamp(28px,3.4vw,42px);line-height:1.1;margin:10px 0 12px;max-width:440px}
+.art p{color:#c6ddd2;max-width:400px}
+.pts{display:grid;gap:10px;margin-top:22px}
+.pts div{display:flex;gap:10px;align-items:center;font-weight:600;font-size:14px}
+.pts i{width:22px;height:22px;border-radius:50%;background:var(--gold);color:var(--green-d);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;flex:none}
+.side{display:flex;align-items:center;justify-content:center;padding:36px 24px}
+.box{width:100%;max-width:420px}
+.logo{height:52px;width:auto;display:block;margin-bottom:26px}
+.box h1{font-size:28px;margin-bottom:6px}
+.sub{color:var(--muted);margin-bottom:24px}
+.fld{margin-bottom:16px}
+label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:5px;letter-spacing:.03em;text-transform:uppercase}
+input,select{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;min-width:0}
+input:focus,select:focus{border-color:var(--green);outline:0;box-shadow:0 0 0 3px var(--green-l)}
+.pw{position:relative}.pw input{padding-right:64px}
+.pw button{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--green);font-weight:700;font-size:13px;cursor:pointer;padding:6px}
+.err{color:var(--bad);font-size:12px;margin-top:4px;display:none}
+.bad input,.bad select{border-color:var(--bad)}.bad .err{display:block}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opts{display:flex;justify-content:space-between;align-items:center;margin:4px 0 20px;font-size:14px;gap:10px;flex-wrap:wrap}
+.chk{display:flex;gap:8px;align-items:center;text-transform:none;font-size:14px;color:var(--ink);font-weight:500;letter-spacing:0;margin:0}
+.chk input{width:18px;height:18px;padding:0;accent-color:var(--green)}
+.btn{width:100%;border:0;cursor:pointer;background:var(--green);color:#fff;font-weight:700;padding:14px;border-radius:12px;transition:.15s}
+.btn:hover{background:var(--green-d)}
+.alt{text-align:center;margin-top:20px;color:var(--muted)}
+.ok{display:none;margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--green-l);color:var(--green-d);font-weight:600;border:1px solid #bcd9cb}
+.strength{height:6px;border-radius:6px;background:var(--line);margin-top:8px;overflow:hidden}.strength i{display:block;height:100%;width:0;border-radius:6px;transition:.2s}
+.hint{font-size:12px;color:var(--muted);margin-top:4px}
+.back{display:inline-block;margin-bottom:18px;font-size:14px}
+@media(max-width:900px){.split{grid-template-columns:1fr}.art{display:none}}
+</style>
+<style>
+.rt{display:flex;gap:6px;background:#eef2f0;padding:5px;border-radius:999px;margin-bottom:18px}
+.rt button{flex:1;border:0;background:none;padding:10px;border-radius:999px;font:inherit;font-weight:700;cursor:pointer;color:#5b6b66}
+.rt button.on{background:#00573F;color:#fff}
+.aerr{color:#c0392b;font-size:13px;font-weight:600;margin-top:10px;display:none}
+.ahint{font-size:12px;color:#5b6b66;margin-top:10px;display:none}
+</style>
+</head><body>
+<div class="split">
+<aside class="art has-img" id="art"><img class="bg" src="images/login.png" alt="" onerror="const e=['png','jpg','jpeg','webp'];let i=+(this.dataset.i||0)+1;if(i<e.length){this.dataset.i=i;this.src=this.src.slice(0,this.src.lastIndexOf('.')+1)+e[i]}else{this.remove();document.getElementById('art').classList.remove('has-img')}">
+<div><div class="eyebrow">Award +Plus</div><h2>Welcome back. Your next trip starts here.</h2><p>Sign in to manage bookings, check in online and track your Award +Plus miles.</p>
+<div class="pts"><div><i>&#10003;</i>Faster booking with saved passengers</div><div><i>&#10003;</i>Earn and track miles on every flight</div><div><i>&#10003;</i>Manage trips, check-in and e-tickets</div></div></div>
+<small style="color:#9fbfb1">Academic Project, not an official PIA website</small>
+</aside>
+<main class="side"><div class="box">
+<a href="index.html" class="back">&larr; Back to home</a>
+<img class="logo" src="images/logo.png" alt="Pakistan International Airlines">
+<h1>Login</h1><p class="sub">Sign in to your Award +Plus account.</p>
+<form id="f" novalidate>
+<div class="fld"><label for="em">Email or membership number</label><input id="em" autocomplete="username" placeholder="name@email.com"><div class="err">Enter your email or membership number.</div></div>
+<div class="fld"><label for="pw">Password</label><div class="pw"><input id="pw" type="password" autocomplete="current-password" placeholder="Your password"><button type="button" aria-label="Show password">Show</button></div><div class="err">Enter your password.</div></div>
+<div class="opts"><label class="chk"><input type="checkbox" id="rm">Remember me</label><a href="#" id="fg">Forgot password?</a></div>
+<button class="btn" type="submit">Login</button>
+<div class="ok" id="ok" role="status"></div>
+</form>
+<p class="alt">New to PIA? <a href="register.html">Create an account</a></p></div></main></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$$('.pw button').forEach(b=>b.onclick=()=>{const i=b.previousElementSibling,show=i.type==='password';i.type=show?'text':'password';b.textContent=show?'Hide':'Show'});
+function check(id,fn){const el=$('#'+id),g=el.closest('.fld'),good=fn(el.value);g.classList.toggle('bad',!good);return good}
+$('#f').onsubmit=e=>{e.preventDefault();const a=check('em',v=>v.trim().length>3),b=check('pw',v=>v.length>=6);const o=$('#ok');
+if(a&&b){o.style.display='block';o.textContent='Login successful (demo). Redirecting to home...';setTimeout(()=>location.href='index.html',1400)}else o.style.display='none'};
+$('#fg').onclick=e=>{e.preventDefault();const o=$('#ok');o.style.display='block';o.textContent='Demo only: a password reset link would be emailed to you.'};
+</script>
+<script>
+(()=>{
+const f=document.querySelector('form');if(!f)return;
+let admin=false;
+const t=document.createElement('div');t.className='rt';
+t.innerHTML='<button type="button" class="on">Passenger</button><button type="button">Admin</button>';
+f.before(t);
+const err=document.createElement('div');err.className='aerr';
+const hint=document.createElement('div');hint.className='ahint';
+hint.textContent='Demo admin: admin@pia.com / Admin@123';
+f.append(err,hint);
+const [b1,b2]=t.children;
+const set=a=>{admin=a;b1.classList.toggle('on',!a);b2.classList.toggle('on',a);err.style.display='none';hint.style.display=a?'block':'none'};
+b1.onclick=()=>set(false);b2.onclick=()=>set(true);
+f.addEventListener('submit',e=>{
+  if(!admin)return;
+  e.preventDefault();e.stopImmediatePropagation();
+  const ins=f.querySelectorAll('input:not([type=checkbox])');
+  const em=(ins[0]?.value||'').trim().toLowerCase();
+  const pw=(ins[1]?.value||'').trim();
+  if(em==='admin@pia.com'&&pw==='Admin@123'){try{sessionStorage.setItem('piaAdmin','1')}catch(x){}location.href='index.html#admin'}
+  else{err.textContent='Invalid admin credentials (email: '+em+', pwd length: '+pw.length+')';err.style.display='block'}
+},true);
+})();
+</script></body></html>
