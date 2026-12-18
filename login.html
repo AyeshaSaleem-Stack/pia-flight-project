@@ -77,12 +77,17 @@ input:focus,select:focus{border-color:var(--green);outline:0;box-shadow:0 0 0 3p
 <div class="ok" id="ok" role="status"></div>
 </form>
 <p class="alt">New to PIA? <a href="register.html">Create an account</a></p></div></main></div>
+<script src="api.js"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 $$('.pw button').forEach(b=>b.onclick=()=>{const i=b.previousElementSibling,show=i.type==='password';i.type=show?'text':'password';b.textContent=show?'Hide':'Show'});
 function check(id,fn){const el=$('#'+id),g=el.closest('.fld'),good=fn(el.value);g.classList.toggle('bad',!good);return good}
-$('#f').onsubmit=e=>{e.preventDefault();const a=check('em',v=>v.trim().length>3),b=check('pw',v=>v.length>=6);const o=$('#ok');
-if(a&&b){o.style.display='block';o.textContent='Login successful (demo). Redirecting to home...';setTimeout(()=>location.href='index.html',1400)}else o.style.display='none'};
+$('#f').onsubmit=async e=>{e.preventDefault();const a=check('em',v=>v.trim().length>3),b=check('pw',v=>v.length>=6);const o=$('#ok');
+if(!(a&&b)){o.style.display='none';return}
+try{const u=await API.login($('#em').value,$('#pw').value);
+try{localStorage.setItem('piaUser',JSON.stringify({id:u.passengerid,name:u.fullname,email:u.email}))}catch(x){}
+o.style.color='';o.style.display='block';o.textContent='Welcome, '+u.fullname+'. Redirecting to home...';setTimeout(()=>location.href='index.html',1200)}
+catch(err){o.style.display='block';o.style.color='#DC2626';o.textContent=err.message}};
 $('#fg').onclick=e=>{e.preventDefault();const o=$('#ok');o.style.display='block';o.textContent='Demo only: a password reset link would be emailed to you.'};
 </script>
 <script>
@@ -105,8 +110,7 @@ f.addEventListener('submit',e=>{
   const ins=f.querySelectorAll('input:not([type=checkbox])');
   const em=(ins[0]?.value||'').trim().toLowerCase();
   const pw=(ins[1]?.value||'').trim();
-  if(em==='admin@pia.com'&&pw==='Admin@123'){try{sessionStorage.setItem('piaAdmin','1')}catch(x){}location.href='index.html#admin'}
-  else{err.textContent='Invalid admin credentials (email: '+em+', pwd length: '+pw.length+')';err.style.display='block'}
+  API.adminLogin(em,pw).then(a=>{try{sessionStorage.setItem('piaAdmin','1');sessionStorage.setItem('piaAdminId',a.adminid)}catch(x){}location.href='index.html#admin'}).catch(()=>{err.textContent='Invalid admin email or password';err.style.display='block'});
 },true);
 })();
 </script></body></html>
