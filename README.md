@@ -40,14 +40,13 @@ Also included: the view `v_flight_details`, triggers (booking status audit, sche
 ### 1. Create the database
 1. Open pgAdmin, right-click **Databases > Create > Database**, name it `pia`.
 2. Open **Query Tool on `pia`**, load `pia_flight_database.sql` and run it.
-3. Then run `fixes.sql` (extra promo codes and UNIQUE constraints), if it is included in your copy.
 
 ### 2. Start the backend
 ```
 cd backend
 npm install
 ```
-Create a file named exactly `.env` inside `backend/` (see `.env.example`):
+Create a file named exactly `.env` inside `backend/`:
 ```
 DB_USER=postgres
 DB_HOST=localhost
@@ -107,7 +106,6 @@ New passengers can register on the Register page. Passwords of new accounts are 
 | `api.js` | Frontend API layer (`fetch` calls to the backend) |
 | `backend/server.js`, `backend/db.js` | Express API and PostgreSQL connection |
 | `pia_flight_database.sql` | Database schema and seed data |
-| `fixes.sql` | Extra promo codes and UNIQUE constraints |
 
 ## Known limitations
 - Seed data contains flights for one date only; the website ignores the travel date when searching.
