@@ -1150,3 +1150,199 @@ ANALYZE;
 /* ============================================================
    END OF ADDITIONAL PIA DATABASE IMPLEMENTATION
    ============================================================ */
+
+
+--Updates
+
+SELECT
+    current_database() AS database_name,
+    current_schema() AS current_schema;
+
+SELECT
+    table_schema,
+    table_name
+FROM information_schema.tables
+WHERE table_type = 'BASE TABLE'
+  AND table_name IN (
+      'passenger',
+      'admin',
+      'deal',
+      'airport',
+      'aircraft',
+      'flight',
+      'booking',
+      'daily_schedule'
+  )
+ORDER BY table_schema, table_name;
+
+
+-- Check the current database, schema, and all existing tables
+SELECT
+    current_database() AS database_name,
+    current_schema() AS current_schema;
+
+SELECT
+    table_schema,
+    table_name
+FROM information_schema.tables
+WHERE table_type = 'BASE TABLE'
+ORDER BY table_schema, table_name;
+
+
+-- Display all user-created tables in the PIA database
+SELECT
+    table_schema,
+    table_name
+FROM information_schema.tables
+WHERE table_type = 'BASE TABLE'
+  AND table_schema NOT IN ('pg_catalog', 'information_schema')
+ORDER BY table_schema, table_name;
+
+
+-- =====================================================
+-- CHECK EXISTING DUPLICATE RECORDS BEFORE ADDING UNIQUE CONSTRAINTS
+-- =====================================================
+
+SELECT email, COUNT(*)
+FROM passenger
+GROUP BY email
+HAVING COUNT(*) > 1;
+
+SELECT email, COUNT(*)
+FROM admin
+GROUP BY email
+HAVING COUNT(*) > 1;
+
+SELECT registrationno, COUNT(*)
+FROM aircraft
+GROUP BY registrationno
+HAVING COUNT(*) > 1;
+
+SELECT licenseno, COUNT(*)
+FROM pilot
+GROUP BY licenseno
+HAVING COUNT(*) > 1;
+
+SELECT code, COUNT(*)
+FROM deal
+GROUP BY code
+HAVING COUNT(*) > 1;
+
+SELECT flightid, flightdate, COUNT(*)
+FROM daily_schedule
+GROUP BY flightid, flightdate
+HAVING COUNT(*) > 1;
+
+
+
+
+
+-- =====================================================
+-- TEAM MEMBER CHANGES
+-- ADD 4 NEW DEALS AND UNIQUE CONSTRAINTS
+-- =====================================================
+
+-- 1. Add four new promotional deals
+-- Existing deal codes will not be inserted again.
+
+INSERT INTO deal (title, discountpct, validfrom, validto, code)
+SELECT v.title, v.discountpct, v.validfrom, v.validto, v.code
+FROM (VALUES
+    ('Early Bird Offer', 15.00, DATE '2026-12-01', DATE '2027-03-31', 'EARLY15'),
+    ('Student Offer', 20.00, DATE '2026-12-01', DATE '2027-03-31', 'STUDENT20'),
+    ('Family Pack', 10.00, DATE '2026-12-01', DATE '2027-03-31', 'FAMILY10'),
+    ('Business Class Offer', 25.00, DATE '2026-12-01', DATE '2027-03-31', 'BIZ25')
+) AS v(title, discountpct, validfrom, validto, code)
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM deal d
+    WHERE d.code = v.code
+);
+
+-- 2. Add UNIQUE constraints safely
+-- Existing constraints with these names will not be added again.
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conname = 'uq_passenger_email'
+          AND conrelid = 'passenger'::regclass
+    ) THEN
+        ALTER TABLE passenger
+        ADD CONSTRAINT uq_passenger_email UNIQUE (email);
+    END IF;
+
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conname = 'uq_admin_email'
+          AND conrelid = 'admin'::regclass
+    ) THEN
+        ALTER TABLE admin
+        ADD CONSTRAINT uq_admin_email UNIQUE (email);
+    END IF;
+
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conname = 'uq_aircraft_reg'
+          AND conrelid = 'aircraft'::regclass
+    ) THEN
+        ALTER TABLE aircraft
+        ADD CONSTRAINT uq_aircraft_reg UNIQUE (registrationno);
+    END IF;
+
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conname = 'uq_pilot_licence'
+          AND conrelid = 'pilot'::regclass
+    ) THEN
+        ALTER TABLE pilot
+        ADD CONSTRAINT uq_pilot_licence UNIQUE (licenseno);
+    END IF;
+
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conname = 'uq_deal_code'
+          AND conrelid = 'deal'::regclass
+    ) THEN
+        ALTER TABLE deal
+        ADD CONSTRAINT uq_deal_code UNIQUE (code);
+    END IF;
+
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conname = 'uq_schedule_flight_date'
+          AND conrelid = 'daily_schedule'::regclass
+    ) THEN
+        ALTER TABLE daily_schedule
+        ADD CONSTRAINT uq_schedule_flight_date
+        UNIQUE (flightid, flightdate);
+    END IF;
+END $$;
+
+-- END OF TEAM MEMBER DATABASE CHANGES
+
+
+-- =====================================================
+-- VERIFY TEAM MEMBER DATABASE CHANGES
+-- =====================================================
+
+-- Check all promotional deals
+SELECT dealid, title, discountpct, code
+FROM deal
+ORDER BY dealid;
+
+-- Check all six UNIQUE constraints
+SELECT
+    conname AS constraint_name,
+    conrelid::regclass AS table_name
+FROM pg_constraint
+WHERE conname IN (
+    'uq_passenger_email',
+    'uq_admin_email',
+    'uq_aircraft_reg',
+    'uq_pilot_licence',
+    'uq_deal_code',
+    'uq_schedule_flight_date'
+)
+ORDER BY conname;
