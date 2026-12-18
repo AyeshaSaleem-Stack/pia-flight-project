@@ -3,11 +3,10 @@
 A PIA-inspired airline reservation website built as a university Database Management Systems (DBMS) project. A vanilla HTML/CSS/JavaScript frontend talks to a Node.js (Express) API, which stores everything in a PostgreSQL database.
 
 ## Team
-- Saba Khursheed – PostgreSQL database design and first backend
 - Ayesha Saleem – frontend, API integration, admin panel
+- Saba Khursheed – Backend Development using Node.js and Express, including API development and server-side logic.
+- Ayesha Kaleem -Complete Database Design and Development, including ERD design, PostgreSQL implementation, and SQL programming.
 - Farwa Batool
-- Ayesha Kaleem
-
 ## Architecture
 
 ```
