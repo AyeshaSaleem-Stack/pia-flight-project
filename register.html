@@ -76,13 +76,17 @@ input:focus,select:focus{border-color:var(--green);outline:0;box-shadow:0 0 0 3p
 <div class="ok" id="ok" role="status"></div>
 </form>
 <p class="alt">Already a member? <a href="login.html">Login</a></p></div></main></div>
+<script src="api.js"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 $$('.pw button').forEach(b=>b.onclick=()=>{const i=b.previousElementSibling,show=i.type==='password';i.type=show?'text':'password';b.textContent=show?'Hide':'Show'});
 function check(id,fn){const el=$('#'+id),g=el.closest('.fld'),good=fn(el.value);g.classList.toggle('bad',!good);return good}
 $('#pw').oninput=e=>{const v=e.target.value;let n=0;if(v.length>=8)n++;if(/\d/.test(v))n++;if(/[A-Z]/.test(v))n++;if(/[^A-Za-z0-9]/.test(v))n++;
 const c=['#DC2626','#D97706','#C9A24B','#16A34A'],t=['Weak','Fair','Good','Strong'];const i=Math.max(0,n-1);$('#sb').style.width=v?(n*25)+'%':'0';$('#sb').style.background=c[i];$('#sh').textContent=v?'Password strength: '+t[i]:'Use 8+ characters with a number.'};
-$('#f').onsubmit=e=>{e.preventDefault();const r=[check('fn',v=>v.trim().length>1),check('ln',v=>v.trim().length>1),check('em',v=>/^\S+@\S+\.\S+$/.test(v)),check('ph',v=>v.trim().length>6),check('cn',v=>v.trim().length>5),check('db',v=>!!v),check('pw',v=>v.length>=8),check('pc',v=>v===$('#pw').value&&v.length>0)];
+$('#f').onsubmit=async e=>{e.preventDefault();const r=[check('fn',v=>v.trim().length>1),check('ln',v=>v.trim().length>1),check('em',v=>/^\S+@\S+\.\S+$/.test(v)),check('ph',v=>v.trim().length>6),check('cn',v=>v.trim().length>5),check('db',v=>!!v),check('pw',v=>v.length>=8),check('pc',v=>v===$('#pw').value&&v.length>0)];
 const t=$('#tc').checked;$('#tce').style.display=t?'none':'block';const o=$('#ok');
-if(r.every(Boolean)&&t){o.style.display='block';o.textContent='Account created (demo). Taking you to login...';setTimeout(()=>location.href='login.html',1500)}else o.style.display='none'};
+if(!(r.every(Boolean)&&t)){o.style.display='none';return}
+try{await API.register({fullname:$('#fn').value.trim()+' '+$('#ln').value.trim(),email:$('#em').value.trim(),phone:$('#ph').value.trim(),password:$('#pw').value});
+o.style.color='';o.style.display='block';o.textContent='Account created. Taking you to login...';setTimeout(()=>location.href='login.html',1500)}
+catch(err){o.style.display='block';o.style.color='#DC2626';o.textContent=err.message}};
 </script></body></html>
