@@ -7,8 +7,8 @@ const express = require("express");
 const cors = require("cors");
 const crypto = require("crypto");
 const { types } = require("pg");
-const pool = require("./db");
 require("dotenv").config();
+const pool = require("./db");
 
 /* bigint and numeric come back as strings by default; make them numbers */
 types.setTypeParser(20, (v) => parseInt(v, 10));
